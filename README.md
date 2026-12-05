@@ -56,6 +56,132 @@ The analysis explores how computational measurements of pitch and vibrato can co
 - Matplotlib
 - SoundFile
 - Visual Studio Code
+## Experimental Results
+
+### Synthetic Validation
+
+The initial calibration used a synthetic signal centered at 442 Hz, with a known vibrato rate of 5 Hz and a modulation amplitude of ±20 cents.
+
+The baseline configuration accurately recovered the dominant modulation rate but underestimated robust pitch extent by approximately 24%.
+
+### Parameter Comparison
+
+Three representative configurations were evaluated:
+
+| Configuration | Frame Length | Pitch Resolution |
+|---|---:|---:|
+| T01 (Baseline) | 2048 samples | 5 cents |
+| T02 | 1024 samples | 5 cents |
+| T05 | 1024 samples | 2 cents |
+
+### Multi-Condition Evaluation
+
+| Experiment | T01 RMSE | T02 RMSE | T05 RMSE |
+|---|---:|---:|---:|
+| Initial calibration | 4.721 | 3.335 | 2.907 |
+| Independent validation | 9.556 | 4.719 | 4.490 |
+| Harmonic and noise robustness | 9.260 | 4.403 | 4.156 |
+
+All RMSE values are expressed in cents.
+
+Compared with the baseline configuration, T05 reduced mean pitch estimation RMSE by:
+
+- 38.43% in the initial calibration
+- 53.01% across 27 additional synthetic conditions (81 trials)
+- 55.12% across 36 harmonic and noise conditions (108 trials)
+
+These results describe performance under the tested synthetic conditions. They do not establish equivalent accuracy improvements in real instrumental recordings.
+
+Neither candidate improved every individual test condition.
+
+### Independent Validation
+
+![Independent validation](05_Results/independent_validation_001.png)
+
+### Acoustic Robustness
+
+![Harmonic and noise robustness](05_Results/robustness_validation_001.png)
+
+### Real Performance Analysis
+
+The initial viola case study compared pitch and vibrato measurements across three estimator configurations.
+
+| Configuration | Candidate Vibrato Rate | Robust Pitch Extent |
+|---|---:|---:|
+| T01 | 4.373 Hz | 25 cents |
+| T02 | 4.373 Hz | 30 cents |
+| T05 | 4.373 Hz | 30 cents |
+
+The results illustrate how algorithmic settings can influence the measured characteristics of the same expressive musical gesture.
+
+![Real performance comparison](05_Results/real_performance_comparison_001.png)
+
+## Repository Structure
+
+- `02_Audio/` — Synthetic validation audio
+- `04_Code/` — Python research and analysis scripts
+- `05_Results/` — Experimental data and visualizations
+- `06_Documentation/` — Research documentation
+- `requirements.txt` — Recorded Python dependencies
+- `README.md` — Project overview
+
+## Research Documentation
+
+- [Preliminary Research Report (PDF)](06_Documentation/Research_Report/AuditionLab_Research_Report.pdf)
+- [Research Report (Markdown)](06_Documentation/Research_Report/AuditionLab_Research_Report.md)
+- [Research Log](06_Documentation/research_log.md)
+- [Research Code](04_Code/)
+- [Experimental Results](05_Results/)
+
+The preliminary report is an AI-assisted research document and has not been peer reviewed.
+
+## Installation and Reproducibility
+
+### Environment
+
+The original experiments were conducted using Python 3.12.10.
+
+From the repository root, create a virtual environment and install the recorded dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+### Synthetic Experimental Workflow
+
+Run the following scripts in sequence from the repository root:
+
+```bash
+python 04_Code/synthetic_vibrato.py
+python 04_Code/vibrato_validation.py
+python 04_Code/parameter_optimization.py
+python 04_Code/independent_validation.py
+python 04_Code/robustness_validation.py
+```
+
+Close each Matplotlib figure window to allow the corresponding script to finish.
+
+The scripts save experimental outputs in the `05_Results/` directory. Existing output files may be overwritten, so reproduction should be performed in a separate working copy.
+
+### Real Performance Workflow
+
+```bash
+python 04_Code/real_performance_analysis.py
+```
+
+This analysis requires the original `viola_audition_001.wav` recording in the `02_Audio/` directory.
+
+The original performance recording and score materials are not distributed in the current repository.
+
+### Reproducibility Status
+
+The experimental results were generated in the original local research environment.
+
+A complete reproduction in a newly installed environment has not yet been independently verified.
+
+Synthetic experiments are intended to be reproducible using the included code, dependencies, and generated audio. Full reproduction of the real performance analysis requires access to the original recording.
 
 ## Research Limitations
 
