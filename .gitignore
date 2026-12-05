@@ -221,3 +221,44 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# ========================================
+# AuditionLab Project-Specific Rules
+# ========================================
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Local development environment
+.venv/
+venv/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+
+# Private research materials
+/02_Audio/*
+!/02_Audio/synthetic_*.wav
+/03_Scores/
+/07_Application/
+/08_IP/
+
+# Archived documentation
+/06_Documentation/Archive/
+
+# Temporary and backup files
+*.tmp
+*.bak
+*.zip
+~$*
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# End of AuditionLab rules
