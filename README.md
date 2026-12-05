@@ -177,11 +177,22 @@ The original performance recording and score materials are not distributed in th
 
 ### Reproducibility Status
 
-The experimental results were generated in the original local research environment.
+On December 5, 2026, the synthetic experimental workflow was successfully reproduced from a downloaded GitHub repository snapshot in a newly created Python 3.12.10 virtual environment on the original researcher's Mac.
 
-A complete reproduction in a newly installed environment has not yet been independently verified.
+All five synthetic workflow stages were completed:
 
-Synthetic experiments are intended to be reproducible using the included code, dependencies, and generated audio. Full reproduction of the real performance analysis requires access to the original recording.
+- Synthetic signal generation
+- Baseline vibrato validation
+- Parameter optimization (6 configurations)
+- Independent validation (81 trials)
+- Acoustic robustness validation (108 trials)
+
+All non-runtime numerical results in the reproduced CSV files matched the archived experimental results. Runtime measurements varied between executions, as expected.
+
+This establishes computational reproducibility of the tested synthetic workflow on the same machine in a fresh software environment.
+
+Cross-platform reproducibility and independent third-party reproduction have not yet been established. The real performance analysis was excluded from this test because the original recording is not distributed with the repository.
+
 
 ## Research Limitations
 
