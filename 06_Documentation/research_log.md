@@ -577,3 +577,46 @@ ChatGPT assisted with code development, experimental design discussions, data ch
 - Prepare a reproducible repository, README, and academic portfolio page.
 - Confirm permission to distribute source audio and score materials before publishing; do not assume the audition score may be redistributed.
 - Reserve further estimator comparisons, measure-level score alignment, local rate analysis, additional performer samples, bowing/timbre measurements and listener studies for future research.
+---
+
+## December 5, 2026 — Computational Reproducibility Test
+
+### Objective
+
+Verify whether the synthetic experimental workflow can be reproduced from the GitHub repository in a fresh Python environment.
+
+### Procedure
+
+- Downloaded the repository as a ZIP archive.
+- Created a separate working directory: `AuditionLab_Repro_Test`.
+- Created a new Python 3.12.10 virtual environment.
+- Installed dependencies from `requirements.txt`.
+- Verified package compatibility using `python -m pip check`.
+- Executed all five synthetic workflow stages.
+- Compared newly generated CSV results with archived experimental data.
+
+### Results
+
+| Experimental Stage | Result |
+|---|---|
+| Synthetic Ground Truth | Passed |
+| Baseline Vibrato Validation | Passed |
+| Parameter Optimization | 6/6 configurations reproduced |
+| Independent Validation | 81/81 trials reproduced |
+| Acoustic Robustness | 108/108 trials reproduced |
+
+All non-runtime numerical results matched the archived experimental data. Runtime differences were observed between executions.
+
+The reproduced acoustic robustness results retained a mean pitch RMSE reduction of 55.12% for T05 relative to T01.
+
+### Limitations
+
+The test was conducted by the original researcher on the same computer using a newly installed virtual environment.
+
+Independent third-party and cross-platform reproduction remain future work. Real performance analysis was excluded because the original performance recording is not included in the repository.
+
+### Research Status
+
+The synthetic experimental workflow has been successfully reproduced under the tested conditions. The original archived results remain unchanged.
+
+AI assistance was used to guide the reproduction procedure, compare output files, and prepare this documentation.
