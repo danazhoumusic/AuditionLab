@@ -2,7 +2,7 @@
 
 Pitch estimation, vibrato measurement, and acoustic robustness
 
-Dana Zhou  |  December 2026  |  Version 0.1  |  Preliminary research report
+Dana Zhou  |  December 2026  |  Version 0.2  |  Preliminary research report
 
 ### Abstract
 
@@ -166,11 +166,11 @@ AuditionLab v0.1 demonstrates a performer-centered workflow for evaluating the m
 
 The archived code contains 12 Python scripts. The main experimental sequence is synthetic_vibrato.py → vibrato_validation.py → parameter_optimization.py → independent_validation.py → real_performance_analysis.py → robustness_validation.py. Run from the AuditionLab project root with 02_Audio and 05_Results present. The first script generates the calibration WAV and reference CSV; real_performance_analysis.py requires viola_audition_001.wav. Results and plots are written to 05_Results. Close plotting windows before advancing to another script.
 
-The supplied requirements.txt records librosa 1.0.1, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.1, matplotlib 3.11.2 and soundfile 0.14.0. Python 3.12.10 was reported during project setup; confirm the current interpreter with python --version. Install recorded dependencies with python -m pip install -r requirements.txt. Package pins are as supplied, not independently tested in a fresh environment.
+The supplied requirements.txt records librosa 1.0.1, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.1, matplotlib 3.11.2 and soundfile 0.14.0. On December 5, 2026, the researcher installed the recorded dependencies in a fresh Python 3.12.10 virtual environment on the original Mac using a downloaded repository snapshot. The dependency check (python -m pip check) reported no broken requirements.
 
-Data provenance: numerical tables and figures in this report are derived from the final 05_Results archive. Earlier separately uploaded independent-validation CSVs differ only in runtime; the archived run is used consistently here. Code was inspected and syntax-checked, and the saved results were recomputed or cross-checked, but the full audio-analysis pipeline was not independently rerun for this report. The project is not yet published; access to source audio and score material is subject to applicable permissions.
+Data provenance and reproducibility: Tables and figures use the archived 05_Results data. The December 5 rerun completed synthetic generation, baseline validation, six parameter configurations, 81 multi-condition trials and 108 robustness trials. All non-runtime values in the eight compared CSV files matched the archive; timings differed. This is a same-researcher, same-machine test, not independent or cross-platform reproduction. Real-performance analysis was excluded. The original recording and score are not distributed in the repository; access is subject to applicable permissions.
 
-AI assistance: ChatGPT assisted in code development, experimental design discussions, data checking, literature discovery, and drafting and formatting this report. The performer supplied the recording, ran the experiments, and provided the musical interpretation. This preliminary report should be reviewed and understood by the author before submission; it is not peer-reviewed.
+AI assistance: ChatGPT provided substantial assistance with Python code development, experimental design discussions, data checking, literature discovery, and drafting and formatting this report. The researcher supplied the original performance recording, ran the experiments and reproducibility tests, and provided the musical interpretation and practical research motivation. This is a preliminary, non-peer-reviewed report.
 
 ### References
 
@@ -182,8 +182,8 @@ AI assistance: ChatGPT assisted in code development, experimental design discuss
 
 [4] Mellody, M., & Wakefield, G. H. (2000). The time-frequency characteristics of violin vibrato: Modal distribution analysis and synthesis. Journal of the Acoustical Society of America, 107, 598–611. https://doi.org/10.1121/1.428326
 
-[5] MacLeod, R. B. (2008). Influences of dynamic level and pitch register on the vibrato rates and widths of violin and viola players. Journal of Research in Music Education, 56(1). https://doi.org/10.1177/0022429408323070
+[5] MacLeod, R. B. (2008). Influences of dynamic level and pitch register on the vibrato rates and widths of violin and viola players. Journal of Research in Music Education, 56(1), 43–54. https://doi.org/10.1177/0022429408323070
 
-[6] Gabrielsson, A., & Juslin, P. N. (1996). Emotional expression in music performance: Between the performer’s intention and the listener’s experience. Psychology of Music, 24(1). https://doi.org/10.1177/0305735696241007
+[6] Gabrielsson, A., & Juslin, P. N. (1996). Emotional expression in music performance: Between the performer’s intention and the listener’s experience. Psychology of Music, 24(1), 68–91. https://doi.org/10.1177/0305735696241007
 
 [7] Wuxi Symphony Orchestra. (2023). Principal & associate principal viola audition repertoire (p. 30), Shostakovich Symphony No. 5 excerpt. Audition materials supplied by the performer.
